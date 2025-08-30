@@ -1,0 +1,43 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"editor.formatOnSave": true,
+		"editor.trimAutoWhitespace": true,
+		"editor.codeActionsOnSave": {
+			"source.fixAll": "always"
+		},
+		"luau-lsp.sourcemap.enabled": false,
+		"explorer.fileNesting.enabled": true,
+		"explorer.fileNesting.patterns": {
+			"dogsite.code-workspace": "README.md,LICENSE,CHANGELOG.md,.luaurc,.root-of-repository,rokit.toml",
+			"*.text": "$(capture).options,$(capture).html,$(capture).htmlinput,$(capture).latex,$(capture).man,$(capture).html.gfm,$(capture).kramdown"
+		},
+	},
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "$(eye) watchexec",
+				"command": "lune run scripts/watchexec",
+				"type": "shell",
+				"presentation": {
+					"reveal": "always"
+				},
+				"group": "build"
+			},
+			{
+				"label": "$(terminal) indexify",
+				"command": "lune run scripts/indexify",
+				"type": "shell",
+				"presentation": {
+					"reveal": "silent"
+				},
+				"group": "build"
+			}
+		]
+	}
+}

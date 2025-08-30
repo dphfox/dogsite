@@ -1,0 +1,5 @@
+{
+	"aliases": {
+		"dogsite": "../src/api_for_docs"
+	}
+}
