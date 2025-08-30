@@ -1,0 +1,2 @@
+# dogsite
+Static documentation generator.
