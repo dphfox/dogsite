@@ -3,4 +3,6 @@
 
 return {
 	["dogsite.cfg"] = require("@dogsite/api_for_docs/dogsite.cfg"),
+	["markdown.cfg"] = require("@dogsite/api_for_docs/markdown.cfg"),
+	["markdown_builtin.cfg"] = require("@dogsite/api_for_docs/markdown_builtin.cfg"),
 }

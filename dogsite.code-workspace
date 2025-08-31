@@ -5,29 +5,57 @@
 		}
 	],
 	"settings": {
+		// Auto-save
+		"files.autoSave": "onFocusChange",
+		"files.autoSaveWhenNoErrors": true,
+		// Auto-formatting
 		"editor.formatOnSave": true,
 		"editor.trimAutoWhitespace": true,
 		"editor.codeActionsOnSave": {
 			"source.fixAll": "always"
 		},
-		"luau-lsp.sourcemap.enabled": false,
+		// Explorer tidying
 		"explorer.fileNesting.enabled": true,
 		"explorer.fileNesting.patterns": {
 			"dogsite.code-workspace": "README.md,LICENSE,CHANGELOG.md,.luaurc,.root-of-repository,rokit.toml",
-			"*.text": "$(capture).options,$(capture).html,$(capture).htmlinput,$(capture).latex,$(capture).man,$(capture).html.gfm,$(capture).kramdown"
+			"*.text": "$(capture).options,$(capture).html,$(capture).htmlinput,$(capture).latex,$(capture).man,$(capture).html.gfm,$(capture).kramdown",
 		},
+		// Luau LSP
+		"luau-lsp.sourcemap.enabled": false,
+		"luau-lsp.fflags.enableNewSolver": true,
 	},
 	"tasks": {
 		"version": "2.0.0",
 		"tasks": [
 			{
-				"label": "$(eye) watchexec",
-				"command": "lune run scripts/watchexec",
+				"label": "$(debug) check kramdown is working",
+				"command": "lune run scripts/check_kramdown_is_working",
 				"type": "shell",
 				"presentation": {
 					"reveal": "always"
 				},
-				"group": "build"
+				"group": "none",
+				"problemMatcher": [],
+				"options": {
+					"env": {
+						"RUST_BACKTRACE": "full"
+					}
+				}
+			},
+			{
+				"label": "$(debug) check relative file paths",
+				"command": "lune run scripts/check_relative_file_paths",
+				"type": "shell",
+				"presentation": {
+					"reveal": "always"
+				},
+				"group": "none",
+				"problemMatcher": [],
+				"options": {
+					"env": {
+						"RUST_BACKTRACE": "full"
+					}
+				}
 			},
 			{
 				"label": "$(terminal) indexify",
@@ -35,6 +63,15 @@
 				"type": "shell",
 				"presentation": {
 					"reveal": "silent"
+				},
+				"group": "build"
+			},
+			{
+				"label": "$(eye) watchexec",
+				"command": "lune run scripts/watchexec",
+				"type": "shell",
+				"presentation": {
+					"reveal": "always"
 				},
 				"group": "build"
 			}
